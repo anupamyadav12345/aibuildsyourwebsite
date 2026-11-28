@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBusinessRequest;
 
-use Illuminate\Support\Facades\Validator;
-
 use App\Services\BusinessService;
 
 class BusinessController extends Controller
@@ -26,9 +24,10 @@ class BusinessController extends Controller
 
         return view('business.review',[
             'business' => $validatedData,
+            'filePaths' => $filePaths,
         ]);
 
-        //This was just to test if my php is making a tempraray file
+        //This was just to test if my php is making a tempraray
 
     //      dd([
     //     'has_file' => $request->hasFile('price_list'),

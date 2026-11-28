@@ -34,8 +34,8 @@
 
     <div class="form-section">
         <h2>Business Information</h2>
-
         <label for="business_name">Business Name *</label>
+        <small>Required. Maximum 150 characters.</small>
         <input
             type="text"
             name="business_name"
@@ -45,12 +45,12 @@
             maxlength="150"
             required
         >
-        <small>Required. Maximum 150 characters.</small>
         @error('business_name')
             <p class="error">{{ $message }}</p>
         @enderror
 
         <label for="city">City</label>
+        <small>Optional. Maximum 100 characters.</small>
         <input
             type="text"
             name="city"
@@ -59,7 +59,6 @@
             value="{{ old('city') }}"
             maxlength="100"
         >
-        <small>Optional. Maximum 100 characters.</small>
         @error('city')
             <p class="error">{{ $message }}</p>
         @enderror
@@ -121,30 +120,31 @@
         <h2>Business Documents and Photos</h2>
 
         <label for="business_pdf">Business PDF / Document</label>
+        <small>PDF only. Maximum file size: 5 MB.</small>
         <input
             type="file"
             name="business_pdf"
             id="business_pdf"
             accept=".pdf"
         >
-        <small>PDF only. Maximum file size: 5 MB.</small>
         @error('business_pdf')
             <p class="error">{{ $message }}</p>
         @enderror
 
         <label for="price_list">Price List (PDF)</label>
+        <small>PDF only. Maximum file size: 5 MB.</small>
         <input
             type="file"
             name="price_list"
             id="price_list"
             accept=".pdf"
         >
-        <small>PDF only. Maximum file size: 5 MB.</small>
         @error('price_list')
             <p class="error">{{ $message }}</p>
         @enderror
 
         <label for="photos">Business Photos</label>
+        <small>JPG or PNG only. Maximum 4 photos, 5 MB per photo.</small>
         <input
             type="file"
             name="photos[]"
@@ -152,7 +152,6 @@
             accept=".jpg,.jpeg,.png"
             multiple
         >
-        <small>JPG or PNG only. Maximum 4 photos, 5 MB per photo.</small>
         @error('photos')
             <p class="error">{{ $message }}</p>
         @enderror

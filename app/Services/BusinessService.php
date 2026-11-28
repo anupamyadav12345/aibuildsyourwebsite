@@ -6,6 +6,7 @@ class BusinessService
 {
     public function store(array $data): array
     {
+
         $filePaths = [];
 
         // Store business PDF

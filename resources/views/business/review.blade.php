@@ -17,18 +17,21 @@
 <h3>City</h3>
 <p>{{ $business['city'] ?? 'Not provided' }}</p>
 
-<h3>Description</h3>
-<p>{{ $business['description'] ?? 'Not provided' }}</p>
-
-<h3>Contact Number</h3>
-<p>{{ $business['phone'] ?? 'Not provided' }}</p>
-
 <h3>Email</h3>
 <p>{{ $business['contact_email'] ?? 'Not provided' }}</p>
 
 <p>
-    <strong>Price List:</strong>
+    <strong>Price List: </strong>
     {{ isset($filePaths['price_list']) ? 'Uploaded successfully' : 'Not provided' }}
+    <br>
+    <strong>Business Document: </strong>
+    {{isset($filePaths['business_pdf']) ? 'Uploaded successfully' : 'Not provided'}}
+    <br>
+    @php
+        $photos = isset($filePaths['photos']) ? count($filePaths['photos']) . ' Photos uploaded succesfully' : 'No Photos Uploded';
+    @endphp
+    <strong>Photos: </strong>
+    {{$photos}}
 </p>
 
 @endsection
