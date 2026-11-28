@@ -26,4 +26,9 @@
 <h3>Email</h3>
 <p>{{ $business['contact_email'] ?? 'Not provided' }}</p>
 
+<p>
+    <strong>Price List:</strong>
+    {{ isset($filePaths['price_list']) ? 'Uploaded successfully' : 'Not provided' }}
+</p>
+
 @endsection
