@@ -28,10 +28,13 @@ class StoreBusinessRequest extends FormRequest
 
             'city' => 'nullable|string|max:100',
 
+            // Only one business PDF
             'business_pdf' => 'nullable|file|mimes:pdf|max:5120',
 
+            // Only one price list PDF
             'price_list' => 'nullable|file|mimes:pdf|max:5120',
 
+            //only four photos
             'photos' => 'nullable|array|max:4',
 
             'photos.*' => 'image|mimes:jpg,jpeg,png|max:5120',

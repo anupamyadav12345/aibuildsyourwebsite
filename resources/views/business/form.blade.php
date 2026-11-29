@@ -120,7 +120,7 @@
         <h2>Business Documents and Photos</h2>
 
         <label for="business_pdf">Business PDF / Document</label>
-        <small>PDF only. Maximum file size: 5 MB.</small>
+        <small>Max 1 PDF. Maximum file size: 5 MB.</small>
         <input
             type="file"
             name="business_pdf"
@@ -132,7 +132,7 @@
         @enderror
 
         <label for="price_list">Price List (PDF)</label>
-        <small>PDF only. Maximum file size: 5 MB.</small>
+        <small>Max 1 PDF1. Maximum file size: 5 MB.</small>
         <input
             type="file"
             name="price_list"
