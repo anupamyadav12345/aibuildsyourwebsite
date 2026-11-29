@@ -39,13 +39,13 @@ class StoreBusinessRequest extends FormRequest
 
             'photos.*' => 'image|mimes:jpg,jpeg,png|max:5120',
 
-            'website_url' => 'nullable|string|max:2048',
+            'website_url' => 'nullable|string|max:100',
 
-            'instagram_url' => 'nullable|string|max:2048',
+            'instagram_url' => 'nullable|string|max:100',
 
-            'facebook_url' => 'nullable|string|max:2048',
+            'facebook_url' => 'nullable|string|max:100',
 
-            'google_business_url' => 'nullable|string|max:2048',
+            'google_business_url' => 'nullable|string|max:100',
         ];
     }
 
@@ -67,6 +67,11 @@ class StoreBusinessRequest extends FormRequest
             'photos.*.image' => 'Each uploaded file must be an image.',
             'photos.*.mimes' => 'Photos must be JPG or PNG.',
             'photos.*.max' => 'Each photo cannot exceed 5 MB.',
+            'google_business_url.max' => 'url is exceeding the max limit',
+            'facebook_url.max' => 'url is exceeding the max limit',
+            'instagram_url' => 'url is exceeding the max limit',
+            'website_url.max' => 'url is exceeding the max limit',
+
         ];
     }
 }
