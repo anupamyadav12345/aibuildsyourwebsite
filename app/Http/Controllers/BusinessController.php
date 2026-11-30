@@ -63,7 +63,7 @@ public function findWebsite(Request $request){
         return back()
             ->withInput()
             ->withErrors([
-                'business_name' => 'This business exists, but its website has not been generated yet.'
+                'business_name' => 'This business name exists',
             ]);
     }
 
