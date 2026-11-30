@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\BusinessController;
@@ -20,3 +19,9 @@ Route::post('/find-website', [BusinessController::class, 'findWebsite'])
 
 Route::get('/sites/{businessName}', [BusinessController::class, 'showWebsite'])
     ->name('website.show');
+
+Route::get('/sites/{businessName}/edit', [BusinessController::class, 'editWebsite'])
+    ->name('website.edit');
+
+Route::put('/sites/{businessName}', [BusinessController::class, 'updateWebsite'])
+    ->name('website.update');

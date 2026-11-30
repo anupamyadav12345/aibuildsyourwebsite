@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,17 +13,68 @@
 
 <body>
 
-    {{-- Hero Section --}}
-    <header>
-        <h1>{{ $business->business_name }}</h1>
+    @php
+        $content = $website?->website_content ?? [];
+    @endphp
 
-        @if($business->city)
-            <p>{{ $business->city }}</p>
-        @endif
+    {{-- AI Generated Hero Section --}}
+    <header>
+        <h1>{{ $content['hero']['heading'] ?? $business->business_name }}</h1>
+
+        <p>
+            {{ $content['hero']['subheading'] ?? $business->city }}
+        </p>
     </header>
 
-
     <main>
+
+        {{-- AI Generated About Section --}}
+        <section>
+            <h2>{{ $content['about']['title'] ?? 'About Us' }}</h2>
+
+            <p>
+                {{ $content['about']['description'] ?? 'Business information is not available.' }}
+            </p>
+        </section>
+
+        {{-- AI Generated Services --}}
+        <section>
+            <h2>Our Services</h2>
+
+            @forelse($content['services'] ?? [] as $service)
+                <div>
+                    @if(is_array($service))
+                        <h3>{{ $service['name'] ?? $service['title'] ?? 'Service' }}</h3>
+                        <p>{{ $service['description'] ?? '' }}</p>
+                    @else
+                        <p>{{ $service }}</p>
+                    @endif
+                </div>
+            @empty
+                <p>No services available.</p>
+            @endforelse
+        </section>
+
+        {{-- AI Generated Contact Information --}}
+        <section>
+            <h2>Contact Us</h2>
+
+            <p>City: {{ $content['contact']['city'] ?? 'Not provided' }}</p>
+            <p>Phone: {{ $content['contact']['phone'] ?? 'Not provided' }}</p>
+            <p>Email: {{ $content['contact']['email'] ?? 'Not provided' }}</p>
+            <p>Address: {{ $content['contact']['address'] ?? 'Not provided' }}</p>
+        </section>
+
+        {{-- Owner Confirmation --}}
+        @if(!empty($content['needs_owner_confirmation']))
+            <section>
+                <h2>Information Requiring Confirmation</h2>
+
+                @foreach($content['needs_owner_confirmation'] as $item)
+                    <p>{{ $item }}</p>
+                @endforeach
+            </section>
+        @endif
 
         {{-- Business Information --}}
         <section>
@@ -37,7 +89,6 @@
             <p class="label">City</p>
             <p>{{ $business->city ?? 'Not provided' }}</p>
         </section>
-
 
         {{-- Business Links --}}
         <section>
@@ -78,9 +129,7 @@
                     </a>
                 </p>
             @endif
-
         </section>
-
 
         {{-- Uploaded Photos --}}
         <section>
@@ -89,21 +138,16 @@
             <div class="business-photos">
 
                 @forelse($business->files->where('file_type', 'photo') as $file)
-
                     <img
                         src="{{ asset('storage/' . $file->file_path) }}"
                         alt="{{ $file->original_name }}"
                     >
-
                 @empty
-
                     <p>No photos uploaded.</p>
-
                 @endforelse
 
             </div>
         </section>
-
 
         {{-- Uploaded Documents --}}
         <section>
@@ -124,12 +168,9 @@
                 </div>
 
             @empty
-
                 <p>No documents uploaded.</p>
-
             @endforelse
         </section>
-
 
         {{-- Extracted Website Content --}}
         <section>
@@ -142,22 +183,14 @@
             @endif
         </section>
 
-
         {{-- Database Verification --}}
         <section class="verification">
             <h2>Database Verification</h2>
 
             <p><strong>Record found:</strong> Yes</p>
-
-            <p>
-                <strong>Business ID:</strong>
-                {{ $business->id }}
-            </p>
-
-            <p>
-                <strong>Files retrieved:</strong>
-                {{ $business->files->count() }}
-            </p>
+            <p><strong>Business ID:</strong> {{ $business->id }}</p>
+            <p><strong>Files retrieved:</strong> {{ $business->files->count() }}</p>
+            <p><strong>Generated website:</strong> {{ $website ? 'Yes' : 'No' }}</p>
         </section>
 
     </main>

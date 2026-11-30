@@ -11,14 +11,14 @@ class BusinessFile extends Model
     protected $table = 'business_files';
 
     protected $fillable = [
-        'business_id',
-        'file_type',
-        'file_path',
-        'original_name',
-        'mime_type',
-        'file_size',
-        'expected_text'
-    ];
+    'business_id',
+    'file_type',
+    'file_path',
+    'original_name',
+    'mime_type',
+    'file_size',
+    'extracted_text'
+];
 
      public function business(): BelongsTo
     {
