@@ -1,20 +1,22 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use Illuminate\Http\Request;
 use App\Http\Controllers\BusinessController;
+use App\Models\Business;
 
 Route::get('/', function () {
     return view('business.home');
-})
-->name('home');
+})->name('home');
 
-Route::get('/business/form',[BusinessController::class,'create'])
+Route::get('/business/form', [BusinessController::class, 'create'])
     ->name('business.form');
 
+Route::post('/business/form', [BusinessController::class, 'store'])
+    ->name('business.store');
 
-Route::post('business/form',[BusinessController::class,'store'])
-->name('business.store');
+Route::post('/find-website', [BusinessController::class, 'findWebsite'])
+    ->name('website.find');
 
-// Route::post('/business/form',function (Request request) {
-// });
+Route::get('/sites/{businessName}', [BusinessController::class, 'showWebsite'])
+    ->name('website.show');

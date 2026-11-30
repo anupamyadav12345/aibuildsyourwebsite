@@ -34,5 +34,13 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'gemini' =>[
+        'gemini_key' => env('GEMINI_API_KEY'),
+        'gemini_model' => env('GEMINI_MODEL','gemini-3.8-flash'),
+    ],
+    'groq' =>[
+        'key' => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL','openai/gpt-oss-20b'),
+    ],
 
 ];

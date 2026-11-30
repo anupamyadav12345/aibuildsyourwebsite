@@ -24,9 +24,17 @@ class StoreBusinessRequest extends FormRequest
      public function rules(): array
     {
         return [
-            'business_name' => 'required|string|max:150',
+            'business_name' => ['required', 'string', 'max:150', 'unique:businesses,business_name'],
 
             'city' => 'nullable|string|max:100',
+            
+            'website_url' => 'nullable|url|max:100',
+        
+            'instagram_url' => 'nullable|url|max:100',
+            
+            'facebook_url' => 'nullable|url|max:100',
+            
+            'google_business_url' => 'nullable|url|max:100',
 
             // Only one business PDF
             'business_pdf' => 'nullable|file|mimes:pdf|max:5120',

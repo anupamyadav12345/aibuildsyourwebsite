@@ -6,12 +6,18 @@ use App\Models\Business;
 
 class BusinessService
 {
+    public function __construct(
+        private URLContentService $urlContentService,
+        private PDFTextExtractionService $pdfTextExtractor,
+        private WebsiteGeneratorService $websiteGeneratorService
+    ) {}
 
-    public function insertBusiness(array $data): Business{
+    private function insertBusiness(array $data): Business
+    {
         return Business::create([
-            'business_name' =>$data['business_name'],
+            'business_name' => $data['business_name'],
             'city' => $data['city'] ?? null,
-             'website_url' => $data['website_url'] ?? null,
+            'website_url' => $data['website_url'] ?? null,
             'instagram_url' => $data['instagram_url'] ?? null,
             'facebook_url' => $data['facebook_url'] ?? null,
             'google_business_url' => $data['google_business_url'] ?? null,
@@ -20,64 +26,95 @@ class BusinessService
 
     public function store(array $data): Business
     {
+        
         $business = $this->insertBusiness($data);
 
-        // dd($business->id);
+       
+        $business->update([
+            'website_content' => $this->urlContentService
+                ->getTheUrlContent($data['website_url'] ?? null),
 
-        // Store business PDF
+            'instagram_content' => $this->urlContentService
+                ->getTheUrlContent($data['instagram_url'] ?? null),
+
+            'facebook_content' => $this->urlContentService
+                ->getTheUrlContent($data['facebook_url'] ?? null),
+
+            'google_business_content' => $this->urlContentService
+                ->getTheUrlContent($data['google_business_url'] ?? null),
+        ]);
+
+       
         if (isset($data['business_pdf'])) {
             $file = $data['business_pdf'];
+
             $path = $file->store('business-documents', 'public');
+
+            $text = $this->pdfTextExtractor->extractText(
+                storage_path('app/public/' . $path)
+            );
+
             $business->files()->create([
                 'file_type' => 'business_pdf',
                 'file_path' => $path,
                 'original_name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getMimeType(),
                 'file_size' => $file->getSize(),
+                'extracted_text' => $text,
             ]);
         }
 
-        // Store price list
+        
         if (isset($data['price_list'])) {
             $file = $data['price_list'];
-            $path = $file->store('price-lists', 'public');
-            $business->files()->create([
-            'file_type' => 'price_list',
-            'file_path' => $path,
-            'original_name' => $file->getClientOriginalName(),
-            'mime_type' => $file->getMimeType(),
-            'file_size' => $file->getSize(),
-        ]);
 
+            $path = $file->store('price-lists', 'public');
+
+            $text = $this->pdfTextExtractor->extractText(
+                storage_path('app/public/' . $path)
+            );
+
+            $business->files()->create([
+                'file_type' => 'price_list',
+                'file_path' => $path,
+                'original_name' => $file->getClientOriginalName(),
+                'mime_type' => $file->getMimeType(),
+                'file_size' => $file->getSize(),
+                'extracted_text' => $text,
+            ]);
         }
 
-        // Store business photos
-        // if (isset($data['photos'])) {
-        //     $photoPaths = [];
-
-        //     foreach ($data['photos'] as $photo) {
-        //         $photoPaths[] = $photo->store('business-photos', 'public');
-        //     }
-
-        //     $filePaths['photos'] = $photoPaths;
-        // }
-
+      
         if (isset($data['photos'])) {
+            foreach ($data['photos'] as $photo) {
+                $path = $photo->store('business-photos', 'public');
 
-    foreach ($data['photos'] as $photo) {
+                $business->files()->create([
+                    'file_type' => 'photo',
+                    'file_path' => $path,
+                    'original_name' => $photo->getClientOriginalName(),
+                    'mime_type' => $photo->getMimeType(),
+                    'file_size' => $photo->getSize(),
+                ]);
+            }
+        }
 
-        $path = $photo->store('business-photos', 'public');
+      
+        $business->load('files');
 
-        $business->files()->create([
-            'file_type' => 'photo',
-            'file_path' => $path,
-            'original_name' => $photo->getClientOriginalName(),
-            'mime_type' => $photo->getMimeType(),
-            'file_size' => $photo->getSize(),
-        ]);
-    }
+       
+        $websiteContent = $this->websiteGeneratorService
+            ->generate($business);
 
-    }
-    return $business->load('files');
+       
+        $business->generatedWeb()->updateOrCreate(
+            [],
+            [
+                'website_content' => $websiteContent,
+            ]
+        );
+
+       
+        return $business->load('files', 'generatedWeb');
     }
 }

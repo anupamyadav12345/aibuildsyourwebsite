@@ -7,7 +7,7 @@
 <h1>Review Your Business Information</h1>
 
 <p>Check the information you submitted.</p>
-
+{{-- 
 <h3>Business Name</h3>
 <p>{{ $business['business_name'] ?? 'Not provided' }}</p>
 
@@ -32,6 +32,28 @@
     @endphp
     <strong>Photos: </strong>
     {{$photos}}
-</p>
+</p> --}}
 
+
+
+<h1>Review Your Business Information</h1>
+
+<h2>{{ $business->business_name }}</h2>
+
+<p>City: {{ $business->city }}</p>
+
+<h3>Uploaded Files</h3>
+
+@foreach($business->files as $file)
+
+    <div>
+        <p>file name</p>
+        <p>{{$file->original_name}}</p>
+        <p>{{$file->file_type}}</p>
+                @if ($file->expected_text)
+                    <p>{{$file->expected_text}}</p>
+                    
+                @endif
+    </div>
+    @endforeach
 @endsection

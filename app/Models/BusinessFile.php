@@ -17,6 +17,7 @@ class BusinessFile extends Model
         'original_name',
         'mime_type',
         'file_size',
+        'expected_text'
     ];
 
      public function business(): BelongsTo
