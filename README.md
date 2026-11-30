@@ -1,58 +1,180 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AI Builds My Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based application that helps business owners create website content using AI. Business owners can provide their business details, website and social media links, PDF documents, price lists, and photos. The application processes the available information and uses the Groq API to generate website content.
 
-## About Laravel
+## Project Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The goal of this project is to simplify the process of creating website content for small businesses.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The application collects information from different sources and uses AI to prepare website sections based on the information provided by the business owner.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Important principle:** AI-generated content should be based on the information provided by the business owner. It should not invent business details. Missing or uncertain information should be identified for the owner's confirmation.
 
-## Learning Laravel
+## Technology Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP
+- Laravel 13
+- MySQL
+- HTML
+- CSS
+- JavaScript
+- Groq API
+- Composer
+- Vite
+- NPM
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Features
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Enter business name and city.
+- Provide a business website URL.
+- Provide Instagram and Facebook URLs.
+- Provide a Google Business URL.
+- Upload business information PDFs.
+- Upload price list PDFs.
+- Upload multiple business photos.
+- Extract text from PDF documents using `smalot/pdfparser`.
+- Attempt to fetch and extract text from provided URLs.
+- Generate website content using the Groq API.
+- Store business information and uploaded file details in MySQL.
+- Store uploaded documents and photos in application storage.
+- Display business information and uploaded photos in a website template.
+- Search for an existing business by name and retrieve its stored information.
 
-## Agentic Development
+## Current Development Status
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+This project is a working prototype and is still under development.
+
+The AI integration and website template have been implemented. However, saving and displaying generated website content is not yet fully reliable and is still being debugged.
+
+Some PDF text extraction attempts and URL content extraction attempts may also fail depending on the document or source website.
+
+Uploaded photos are stored and displayed in the gallery. AI-based image analysis is not currently implemented.
+
+## Database Structure
+
+The application uses a MySQL database named `ai_website_builder`.
+
+Create this database manually in MySQL before running the migrations.
+
+The following tables are created through Laravel migrations:
+
+- `businesses` – stores business information and extracted URL content.
+- `business_files` – stores uploaded file information and extracted PDF text.
+- `generated_websites` – stores generated website content associated with a business.
+
+## Installation and Setup
+
+### Prerequisites
+
+- PHP 8.4 or a compatible version supported by the project dependencies.
+- Composer
+- MySQL
+- Node.js and NPM
+
+### 1. Clone the repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone YOUR_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install PHP dependencies
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Install frontend dependencies
 
-## Code of Conduct
+```bash
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Configure the environment
 
-## Security Vulnerabilities
+Create your `.env` file using `.env.example` as a reference.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env
+```
 
-## License
+On Windows, you can also copy `.env.example` manually and rename the copy to `.env`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Configure your MySQL database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ai_website_builder
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Add your Groq API credentials:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
+```
+
+Never commit your actual `.env` file or API key to GitHub.
+
+### 5. Generate the application key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Run database migrations
+
+First, create the `ai_website_builder` database manually in MySQL.
+
+Then run:
+
+```bash
+php artisan migrate
+```
+
+### 7. Create the storage link
+
+```bash
+php artisan storage:link
+```
+
+### 8. Start the frontend development server
+
+```bash
+npm run dev
+```
+
+### 9. Start the Laravel application
+
+Open another terminal and run:
+
+```bash
+php artisan serve
+```
+
+Open the local URL displayed in the terminal.
+
+## Additional Commands
+
+If you make changes to Composer autoload configuration or need to regenerate the autoloader:
+
+```bash
+composer dump-autoload
+```
+
+## Future Improvements
+
+- Improve PDF text extraction and error handling.
+- Improve URL content extraction for websites and social media sources.
+- Fix generated website content persistence and display.
+- Add AI-based business photo analysis.
+- Improve website templates and generated content presentation.
+- Improve validation and error handling.
+
+## Project Status
+
+This project demonstrates my learning and practical implementation of Laravel, database relationships, file handling, third-party API integration, and AI-based content generation. It is an ongoing project, and I plan to improve its reliability and functionality further.
